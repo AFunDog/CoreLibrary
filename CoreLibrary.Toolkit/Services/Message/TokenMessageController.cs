@@ -29,8 +29,8 @@ public sealed class TokenMessageController<TToken, TMessage> : IMessageControlle
         WeakReferenceMessenger.Default.Unregister<TMessage,TToken>(recipient, Token);
     }
 
-    public void Send(TMessage message)
+    public TMessage Send(TMessage message)
     {
-        WeakReferenceMessenger.Default.Send(message, Token);
+        return WeakReferenceMessenger.Default.Send(message, Token);
     }
 }

@@ -23,8 +23,14 @@ public sealed class MulitMessageController<TToken, TMessage> : IMessageControlle
         Controllers.ForEach(c => c.Unregister(recipient));
     }
 
-    public void Send(TMessage message)
+    public TMessage? Send(TMessage message)
     {
         Controllers.ForEach(c => c.Send(message));
+        return null;
+    }
+    
+    public IEnumerable<TMessage?> SendAll(TMessage message)
+    {
+        return Controllers.Select(c => c.Send(message));
     }
 }
